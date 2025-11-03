@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mt-3">Doctors</h3>
+
+<div class="card p-3 mb-3">
+  <h5>Add Doctor</h5>
+  <form method="post" class="row g-2">
+    <div class="col-md-4"><input class="form-control" name="name" placeholder="Name" required></div>
+    <div class="col-md-3"><input class="form-control" name="email" placeholder="Email" required></div>
+    <div class="col-md-3"><input class="form-control" name="specialization" placeholder="Specialization"></div>
+    <div class="col-md-2"><input class="form-control" name="password" placeholder="Password (optional)"></div>
+    <div class="col-12"><button class="btn btn-success mt-2">Add</button></div>
+  </form>
+</div>
+
+<table class="table table-striped">
+  <thead><tr><th>Name</th><th>Spec</th><th>Email</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for d in doctors %}
+    <tr>
+      <td>{{ d.name }}</td>
+      <td>{{ d.specialization or "-" }}</td>
+      <td>{{ d.email }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('admin_edit_doctor', doc_id=d.id) }}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{{ url_for('admin_delete_doctor', doc_id=d.id) }}" onclick="return confirm('Delete?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

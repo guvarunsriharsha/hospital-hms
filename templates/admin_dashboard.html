@@ -1,0 +1,87 @@
+<!-- templates/admin_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background: #007bff; color: white; }
+        a { text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>👨‍⚕️ Admin Dashboard</h1>
+
+    <h2>Doctors</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Specialization</th></tr>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.id }}</td>
+            <td>{{ doctor.name }}</td>
+            <td>{{ doctor.email }}</td>
+            <td>{{ doctor.specialization or 'N/A' }}</td>
+              <td>
+    <form action="{{ url_for('delete_doctor', doctor_id=doctor.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this doctor?');">
+        <button type="submit">🗑️ Delete</button>
+    </form>
+  </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('add_doctor') }}">➕ Add New Doctor</a>
+   <h2>Patients</h2>
+<table>
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr>
+    {% for patient in patients %}
+    <tr>
+        <td>{{ patient.id }}</td>
+        <td>{{ patient.name }}</td>
+        <td>{{ patient.email }}</td>
+        <td>
+            <form action="{{ url_for('delete_patient', patient_id=patient.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this patient?');" style="display:inline;">
+                <button type="submit">🗑️ Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('admin_patients') }}">➕ Add New Patient</a>
+    
+
+    <h2>Appointments</h2>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Doctor</th>
+    <th>Patient</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+  {% for a in appointments %}
+  <tr>
+    <td>{{ a.id }}</td>
+    <td>{{ a.doctor.name if a.doctor else 'N/A' }}</td>
+    <td>{{ a.patient.name if a.patient else 'N/A' }}</td>
+    <td>{{ a.date }}</td>
+    <td>{{ a.status }}</td>
+    <td>
+      <form action="{{ url_for('delete_appointment', appointment_id=a.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this appointment?');">
+        <button type="submit" style=" color:rgb(9, 0, 0); border:none; padding:5px 10px; border-radius:5px; cursor:pointer;">🗑️ Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<a href="{{ url_for('add_appointment') }}">➕ Add Appointment</a>
+
+
+</body>
+</html>

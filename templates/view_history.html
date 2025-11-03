@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mt-3">Treatment history for {{ patient.name }}</h3>
+<table class="table">
+  <thead><tr><th>Date</th><th>Doctor</th><th>Diagnosis</th><th>Prescription</th><th>Notes</th></tr></thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.date }}</td>
+      <td>{{ a.doctor.name }}</td>
+      <td>{{ a.diagnosis or '-' }}</td>
+      <td>{{ a.prescription or '-' }}</td>
+      <td>{{ a.notes or '-' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No completed visits</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

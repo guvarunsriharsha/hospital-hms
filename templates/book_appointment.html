@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mt-3">Book with Dr. {{ doctor.name }}</h3>
+
+<form method="post">
+  <div class="mb-2">
+    <label>Select slot (available next 7 days)</label>
+    <select name="date_time" class="form-select" onchange="fill(this.value)" required>
+      <option value="">-- choose --</option>
+      {% for s in availability %}
+        {% set parts = s.split('|') %}
+        <option value="{{ s }}">{{ parts[0] }} {{ parts[1] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <input type="hidden" name="date" id="date">
+  <input type="hidden" name="time" id="time">
+  <button class="btn btn-primary">Book Selected Slot</button>
+</form>
+
+<script>
+function fill(val){
+  if(!val) return;
+  var parts = val.split('|');
+  document.getElementById('date').value = parts[0];
+  document.getElementById('time').value = parts[1];
+}
+</script>
+{% endblock %}

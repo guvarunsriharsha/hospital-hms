@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mt-3">Doctor Dashboard - {{ doc.name }}</h3>
+
+<div class="card p-3">
+  <h5>Availability</h5>
+  <p>Slots (as saved):</p>
+  <ul>
+    {% for s in doc.get_availability() %}
+      <li>{{ s }}</li>
+    {% else %}
+      <li>No availability set. Use Set Availability button below.</li>
+    {% endfor %}
+  </ul>
+  <a class="btn btn-sm btn-secondary" href="{{ url_for('doctor_availability') }}">Set Availability</a>
+</div>
+
+<h5 class="mt-4">Appointments</h5>
+<table class="table">
+  <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.patient.name }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.time }}</td>
+      <td>{{ a.status }}</td>
+      <td>
+        {% if a.status == 'Booked' %}
+        <form action="{{ url_for('doctor_complete', apt_id=a.id) }}" method="post" style="display:inline-block">
+          <button class="btn btn-sm btn-success">Complete</button>
+        </form>
+        <form action="{{ url_for('doctor_cancel', apt_id=a.id) }}" method="post" style="display:inline-block">
+          <button class="btn btn-sm btn-warning">Cancel</button>
+        </form>
+        {% else %}
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('view_history', patient_id=a.patient.id) }}">View history</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
